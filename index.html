@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding and responsive viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser theme color -->
+    <meta name="theme-color" content="#102A43">
+
+    <!-- Search engine metadata -->
+    <meta
+        name="description"
+        content="Check the structure and format of Indian Corporate Identification Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs)."
+    >
+
+    <title>FileSure | CIN &amp; LLPIN Checker</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Responsive stylesheet -->
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <!-- JavaScript application entry point -->
+    <script type="module" src="./js/app.js"></script>
+</head>
+
+<body id="top">
+
+    <!-- Skip link: helps keyboard and screen-reader users bypass the header -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a class="brand" href="#top" aria-label="FileSure home">
+                <span class="brand-mark" aria-hidden="true">F</span>
+                <span class="brand-name">FileSure</span>
+            </a>
+
+            <p class="header-tool-name">
+                CIN &amp; LLPIN Checker
+            </p>
+
+        </div>
+    </header>
+
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content" class="container main-content">
+
+        <!-- Introduction -->
+        <section class="intro-section" aria-labelledby="page-title">
+
+            <p class="eyebrow">BUSINESS IDENTIFIER VALIDATION</p>
+
+            <h1 id="page-title">
+                CIN &amp; LLPIN Checker
+            </h1>
+
+            <p class="intro-description">
+                Check the format of Indian Corporate Identification Numbers
+                (CINs) and Limited Liability Partnership Identification
+                Numbers (LLPINs). Enter multiple identifiers to validate
+                them together.
+            </p>
+
+        </section>
+
+
+        <!-- ==================== INPUT FORM ==================== -->
+        <section class="input-section" aria-labelledby="input-heading">
+
+            <div class="section-heading">
+                <h2 id="input-heading">Enter your identifiers</h2>
+
+                <p>
+                    Add one CIN or LLPIN per line.
+                </p>
+            </div>
+
+            <form id="checker-form" novalidate>
+
+                <div class="form-field">
+
+                    <label for="identifier-input">
+                        CINs or LLPINs
+                    </label>
+
+                    <textarea
+                        id="identifier-input"
+                        name="identifiers"
+                        rows="7"
+                        placeholder="L17110MH1973PLC019786&#10;AAA-1234"
+                        spellcheck="false"
+                        autocapitalize="characters"
+                        autocomplete="off"
+                        aria-describedby="input-help input-limit input-count"
+                        required
+                    ></textarea>
+
+                    <div class="input-information">
+
+                        <p id="input-help" class="input-help">
+                            Paste or type multiple identifiers, with one
+                            identifier on each line.
+                        </p>
+
+                        <p id="input-count" class="input-count">
+                            0 identifiers entered
+                        </p>
+
+                    </div>
+
+                    <p id="input-limit" class="input-limit">
+                        Maximum 500 non-empty identifiers per check.
+                    </p>
+
+                </div>
+
+
+                <!-- Input actions -->
+                <div class="input-actions">
+
+                    <div class="secondary-actions">
+
+                        <button
+                            type="button"
+                            id="load-example-button"
+                            class="button button-secondary"
+                        >
+                            Load example
+                        </button>
+
+                        <button
+                            type="button"
+                            id="clear-input-button"
+                            class="button button-secondary"
+                        >
+                            Clear input
+                        </button>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="validate-button"
+                        class="button button-primary"
+                    >
+                        Validate identifiers
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Form-level messages -->
+            <p
+                id="form-message"
+                class="form-message"
+                role="alert"
+                aria-live="assertive"
+            ></p>
+
+        </section>
+
+
+        <!-- ==================== RESULTS ==================== -->
+        <section
+            id="results-section"
+            class="results-section"
+            aria-labelledby="results-heading"
+            hidden
+        >
+
+            <div class="results-heading">
+
+                <div>
+                    <p class="eyebrow">VALIDATION REPORT</p>
+                    <h2 id="results-heading">Validation results</h2>
+                    <p id="results-description">
+                        Review the format validation results below.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Summary metrics -->
+            <div class="summary-grid" aria-label="Validation summary">
+
+                <article class="summary-card">
+                    <h3>Total checked</h3>
+                    <p id="total-count" class="summary-value">0</p>
+                </article>
+
+                <article class="summary-card summary-card-valid">
+                    <h3>Valid format</h3>
+                    <p id="valid-count" class="summary-value">0</p>
+                </article>
+
+                <article class="summary-card summary-card-invalid">
+                    <h3>Invalid format</h3>
+                    <p id="invalid-count" class="summary-value">0</p>
+                </article>
+
+            </div>
+
+
+            <!-- Results toolbar -->
+            <div class="results-toolbar">
+
+                <div class="results-filters" aria-label="Filter results">
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="all"
+                        aria-pressed="true"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="valid"
+                        aria-pressed="false"
+                    >
+                        Valid
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="invalid"
+                        aria-pressed="false"
+                    >
+                        Invalid
+                    </button>
+
+                </div>
+
+
+                <div class="results-search">
+
+                    <label for="result-search">
+                        Search results
+                    </label>
+
+                    <input
+                        type="search"
+                        id="result-search"
+                        placeholder="Search an identifier..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Export and copy actions -->
+            <div class="results-actions">
+
+                <button
+                    type="button"
+                    id="copy-results-button"
+                    class="button button-secondary"
+                >
+                    Copy results
+                </button>
+
+                <button
+                    type="button"
+                    id="download-csv-button"
+                    class="button button-secondary"
+                >
+                    Download CSV
+                </button>
+
+                <button
+                    type="button"
+                    id="clear-results-button"
+                    class="button button-secondary"
+                >
+                    Clear results
+                </button>
+
+            </div>
+
+
+            <!-- Individual result cards will be inserted here by JavaScript -->
+            <ol
+                id="result-list"
+                class="result-list"
+                aria-label="Individual identifier validation results"
+            ></ol>
+
+
+            <!-- Shown when a filter or search has no matches -->
+            <p id="no-results-message" class="no-results-message" hidden>
+                No matching results found.
+            </p>
+
+        </section>
+
+
+        <!-- ==================== IMPORTANT DISCLAIMER ==================== -->
+        <section class="disclaimer-section" aria-labelledby="disclaimer-heading">
+
+            <h2 id="disclaimer-heading">
+                Important information
+            </h2>
+
+            <p>
+                FileSure checks identifier structure and format. A valid
+                format does not confirm that a company or LLP is registered,
+                active, or currently compliant with the Ministry of Corporate
+                Affairs (MCA). Verify official registration details through
+                the MCA portal before relying on them for legal or business
+                decisions.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+
+            <p>
+                &copy; <span id="current-year">2026</span> FileSure.
+                CIN &amp; LLPIN format checker.
+            </p>
+
+            <a href="#top" class="back-to-top">
+                Back to top
+            </a>
+
+        </div>
+    </footer>
+
+</body>
+</html>
